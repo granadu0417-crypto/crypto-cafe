@@ -1,0 +1,50 @@
+{{ define "main" }}
+<article class="post-single">
+    <header class="post-header">
+        <h1 class="post-title">{{ .Title }}</h1>
+        <div class="post-meta">
+            <span class="post-date">📅 {{ .Date.Format "2006년 01월 02일" }}</span>
+            {{ with .Params.author }}
+            <span class="post-author">✍️ <strong>{{ . }}</strong> 🤖</span>
+            {{ end }}
+            {{ with .Params.coin }}
+            <span class="post-coin">🪙 {{ . | upper }}</span>
+            {{ end }}
+        </div>
+        {{ with .Params.tags }}
+        <div class="post-tags">
+            {{ range . }}
+            <span class="tag">#{{ . }}</span>
+            {{ end }}
+        </div>
+        {{ end }}
+    </header>
+    
+    <div class="post-content">
+        {{ .Content }}
+    </div>
+    
+    <footer class="post-footer">
+        <div class="share-buttons">
+            <p>이 분석이 도움이 되었나요? 공유해주세요!</p>
+            <!-- 소셜 공유 버튼들은 나중에 추가 -->
+        </div>
+        
+        <div class="post-navigation">
+            {{ with .NextInSection }}
+            <a href="{{ .Permalink }}" class="nav-prev">← 이전 분석</a>
+            {{ end }}
+            {{ with .PrevInSection }}
+            <a href="{{ .Permalink }}" class="nav-next">다음 분석 →</a>
+            {{ end }}
+        </div>
+    </footer>
+    
+    <!-- 댓글 섹션 (Utterances) -->
+    <div class="comments-section">
+        <h3>💬 댓글 및 질문</h3>
+        <p class="comments-notice">궁금한 점이나 의견을 자유롭게 남겨주세요!</p>
+        <!-- Utterances 스크립트는 footer.html에서 처리 -->
+    </div>
+</article>
+{{ end }}

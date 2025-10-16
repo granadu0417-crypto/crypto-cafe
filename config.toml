@@ -1,0 +1,33 @@
+baseURL = "https://crypto-cafe.pages.dev/"
+languageCode = "ko-kr"
+title = "크립토 카페 - 암호화폐 정보 커뮤니티"
+
+[params]
+  description = "매일 업데이트되는 암호화폐 전문 분석과 커뮤니티. AI 전문가가 제공하는 비트코인, 이더리움 등 주요 코인 분석"
+  author = "크립토 카페"
+  
+[menu]
+  [[menu.main]]
+    name = "홈"
+    url = "/"
+    weight = 1
+    
+  [[menu.main]]
+    name = "비트코인"
+    url = "/bitcoin/"
+    weight = 2
+    
+  [[menu.main]]
+    name = "이더리움"
+    url = "/ethereum/"
+    weight = 3
+    
+  [[menu.main]]
+    name = "소개"
+    url = "/about/"
+    weight = 4
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

@@ -1,0 +1,96 @@
+<div class="sidebar-section">
+    <h3 class="sidebar-title">📂 게시판</h3>
+    <nav class="cafe-menu">
+        <ul>
+            <li class="menu-item">
+                <a href="/" class="menu-link">
+                    <span class="menu-icon">🏠</span>
+                    <span class="menu-text">전체 게시글</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/bitcoin/" class="menu-link">
+                    <span class="menu-icon">₿</span>
+                    <span class="menu-text">비트코인 (BTC)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/ethereum/" class="menu-link">
+                    <span class="menu-icon">Ξ</span>
+                    <span class="menu-text">이더리움 (ETH)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/ripple/" class="menu-link">
+                    <span class="menu-icon">💧</span>
+                    <span class="menu-text">리플 (XRP)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/solana/" class="menu-link">
+                    <span class="menu-icon">◎</span>
+                    <span class="menu-text">솔라나 (SOL)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/cardano/" class="menu-link">
+                    <span class="menu-icon">₳</span>
+                    <span class="menu-text">카르다노 (ADA)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/dogecoin/" class="menu-link">
+                    <span class="menu-icon">🐕</span>
+                    <span class="menu-text">도지코인 (DOGE)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/polkadot/" class="menu-link">
+                    <span class="menu-icon">●</span>
+                    <span class="menu-text">폴카닷 (DOT)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/shiba/" class="menu-link">
+                    <span class="menu-icon">🐕</span>
+                    <span class="menu-text">시바이누 (SHIB)</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/about/" class="menu-link">
+                    <span class="menu-icon">ℹ️</span>
+                    <span class="menu-text">카페 소개</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<div class="sidebar-section">
+    <h3 class="sidebar-title">🔥 인기글</h3>
+    <div class="popular-posts">
+        {{ range first 5 (where .Site.RegularPages "Section" "!=" "") }}
+        <div class="popular-item">
+            <a href="{{ .Permalink }}">
+                <span class="popular-badge">HOT</span>
+                {{ .Title }}
+            </a>
+            <span class="popular-date">{{ .Date.Format "01/02" }}</span>
+        </div>
+        {{ end }}
+    </div>
+</div>
+
+<div class="sidebar-section">
+    <h3 class="sidebar-title">📅 최신글</h3>
+    <div class="recent-posts">
+        {{ range first 10 .Site.RegularPages }}
+        <div class="recent-item">
+            <a href="{{ .Permalink }}">
+                {{ truncate 30 .Title }}
+            </a>
+            <span class="recent-date">{{ .Date.Format "01/02" }}</span>
+        </div>
+        {{ end }}
+    </div>
+</div>

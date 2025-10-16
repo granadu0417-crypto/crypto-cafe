@@ -16,7 +16,10 @@
     <meta property="og:site_name" content="{{ .Site.Title }}">
     
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    
+    <!-- Pretendard Variable Font (2025 Korean Web Standard) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     
     <!-- CSS -->
     <link rel="stylesheet" href="/css/style.css">
@@ -24,9 +27,23 @@
 <body>
     {{ partial "header.html" . }}
     
-    <main class="container">
-        {{ block "main" . }}{{ end }}
-    </main>
+    <!-- 네이버 카페 스타일 3단 레이아웃 -->
+    <div class="cafe-layout">
+        <!-- 좌측 사이드바 -->
+        <aside class="sidebar-left">
+            {{ partial "sidebar-left.html" . }}
+        </aside>
+        
+        <!-- 중앙 콘텐츠 -->
+        <main class="content-main">
+            {{ block "main" . }}{{ end }}
+        </main>
+        
+        <!-- 우측 사이드바 -->
+        <aside class="sidebar-right">
+            {{ partial "sidebar-right.html" . }}
+        </aside>
+    </div>
     
     {{ partial "footer.html" . }}
 </body>

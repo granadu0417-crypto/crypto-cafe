@@ -1,34 +1,54 @@
 {{ define "main" }}
-<div class="page-header">
-    <h1>{{ .Title }}</h1>
+<div class="board-header">
+    <h1 class="board-title">{{ .Title }}</h1>
     {{ with .Description }}
-    <p class="page-description">{{ . }}</p>
+    <p class="board-description">{{ . }}</p>
     {{ end }}
+    <div class="board-stats">
+        <span class="stat">📝 전체 {{ len .Pages }}개</span>
+        <span class="stat">📅 최근 업데이트: {{ now.Format "2006년 01월 02일" }}</span>
+    </div>
 </div>
 
-<div class="posts-list">
+<div class="board-table">
+    <div class="board-table-header">
+        <div class="col-title">제목</div>
+        <div class="col-author">작성자</div>
+        <div class="col-date">작성일</div>
+        <div class="col-coin">코인</div>
+    </div>
+    
     {{ range .Pages }}
-    <article class="post-card">
-        <div class="post-meta">
-            <span class="post-date">📅 {{ .Date.Format "2006년 01월 02일" }}</span>
+    <div class="board-row">
+        <div class="col-title">
+            <a href="{{ .Permalink }}" class="post-link">
+                <span class="post-badge">{{ with .Params.coin }}{{ . | upper }}{{ else }}INFO{{ end }}</span>
+                {{ .Title }}
+            </a>
+        </div>
+        <div class="col-author">
             {{ with .Params.author }}
-            <span class="post-author">✍️ {{ . }} 🤖</span>
+            <span class="author-name">{{ . }}</span>
+            <span class="author-badge">🤖</span>
             {{ end }}
         </div>
-        <h2 class="post-title">
-            <a href="{{ .Permalink }}">{{ .Title }}</a>
-        </h2>
-        <div class="post-excerpt">
-            {{ .Summary }}
+        <div class="col-date">
+            {{ .Date.Format "01/02 15:04" }}
         </div>
-        <a href="{{ .Permalink }}" class="read-more">분석 전문 보기 →</a>
-    </article>
+        <div class="col-coin">
+            {{ with .Params.coin }}
+            <span class="coin-badge coin-{{ . }}">{{ . | upper }}</span>
+            {{ end }}
+        </div>
+    </div>
     {{ end }}
 </div>
 
 {{ if eq (len .Pages) 0 }}
-<div class="no-posts">
-    <p>📭 아직 게시된 분석이 없습니다. 곧 업데이트 예정입니다!</p>
+<div class="board-empty">
+    <div class="empty-icon">📭</div>
+    <p class="empty-text">아직 게시된 글이 없습니다</p>
+    <p class="empty-subtext">곧 새로운 분석이 업데이트될 예정입니다!</p>
 </div>
 {{ end }}
 {{ end }}

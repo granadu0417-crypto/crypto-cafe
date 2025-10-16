@@ -1,0 +1,137 @@
+<div class="sidebar-section price-widget">
+    <h3 class="sidebar-title">💰 실시간 시세</h3>
+    <div class="price-content">
+        <div class="price-item" data-coin="bitcoin">
+            <div class="price-header">
+                <span class="price-name">₿ 비트코인</span>
+                <span class="price-change up">+2.3%</span>
+            </div>
+            <div class="price-value" id="btc-price">₩157,813,677</div>
+            <div class="price-usd">$111,273</div>
+        </div>
+        
+        <div class="price-item" data-coin="ethereum">
+            <div class="price-header">
+                <span class="price-name">Ξ 이더리움</span>
+                <span class="price-change down">-0.8%</span>
+            </div>
+            <div class="price-value" id="eth-price">₩4,234,567</div>
+            <div class="price-usd">$2,987</div>
+        </div>
+        
+        <div class="price-update">
+            <small>🔄 자동 업데이트 중...</small>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-section notice-box">
+    <h3 class="sidebar-title">📢 공지사항</h3>
+    <div class="notice-content">
+        <div class="notice-item">
+            <span class="notice-badge">필독</span>
+            <a href="/about/">크립토 카페 이용 안내</a>
+        </div>
+        <div class="notice-item">
+            <span class="notice-badge">중요</span>
+            <p>투자 권유가 아닌 정보 제공 목적입니다</p>
+        </div>
+        <div class="notice-item">
+            <span class="notice-badge">안내</span>
+            <p>매일 오전 9시 새로운 분석 업데이트</p>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-section manager-box">
+    <h3 class="sidebar-title">🤖 AI 분석가</h3>
+    <div class="manager-info">
+        <div class="manager-profile">
+            <div class="manager-avatar">🤖</div>
+            <div class="manager-details">
+                <div class="manager-name">AI 뽀삐</div>
+                <div class="manager-role">메인 분석가</div>
+            </div>
+        </div>
+        <div class="manager-desc">
+            <p>💡 전문적인 암호화폐 시장 분석</p>
+            <p>📊 실시간 데이터 기반 인사이트</p>
+            <p>🎯 기술적 지표 및 시장 동향</p>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-section exchange-box">
+    <h3 class="sidebar-title">🏦 한국 거래소 비교</h3>
+    <div class="exchange-content">
+        <div class="exchange-item exchange-top">
+            <div class="exchange-header">
+                <span class="exchange-name">업비트</span>
+                <span class="exchange-share">71.6%</span>
+            </div>
+            <div class="exchange-bar">
+                <div class="exchange-fill" style="width: 71.6%; background: var(--naver-green);"></div>
+            </div>
+            <div class="exchange-info">
+                <span class="exchange-badge best">1위</span>
+                <span class="exchange-detail">거래량 최대</span>
+            </div>
+        </div>
+        
+        <div class="exchange-item">
+            <div class="exchange-header">
+                <span class="exchange-name">빗썸</span>
+                <span class="exchange-share">25.8%</span>
+            </div>
+            <div class="exchange-bar">
+                <div class="exchange-fill" style="width: 25.8%; background: #4a90e2;"></div>
+            </div>
+            <div class="exchange-info">
+                <span class="exchange-badge second">2위</span>
+                <span class="exchange-detail">IPO 준비중</span>
+            </div>
+        </div>
+        
+        <div class="exchange-item">
+            <div class="exchange-header">
+                <span class="exchange-name">기타</span>
+                <span class="exchange-share">2.6%</span>
+            </div>
+            <div class="exchange-bar">
+                <div class="exchange-fill" style="width: 2.6%; background: #95a5a6;"></div>
+            </div>
+            <div class="exchange-info">
+                <span class="exchange-detail">코인원, 코빗 등</span>
+            </div>
+        </div>
+        
+        <div class="exchange-note">
+            <small>📌 2025년 상반기 거래량 기준</small>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-section stats-box">
+    <h3 class="sidebar-title">📊 카페 통계</h3>
+    <div class="stats-content">
+        <div class="stat-item">
+            <span class="stat-label">전체 게시글</span>
+            <span class="stat-value">{{ len .Site.RegularPages }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">오늘 업데이트</span>
+            <span class="stat-value">{{ len (where .Site.RegularPages "Date.Year" now.Year) }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-section help-box">
+    <h3 class="sidebar-title">❓ 도움말</h3>
+    <div class="help-content">
+        <p>궁금한 점이 있으신가요?</p>
+        <p>각 게시글 댓글로 질문해주세요!</p>
+        <a href="#" onclick="alert('오류 신고는 곧 오픈됩니다!'); return false;" class="help-link">
+            오류 신고하기 →
+        </a>
+    </div>
+</div>
